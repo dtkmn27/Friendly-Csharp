@@ -10,12 +10,11 @@ SCLanguage.PrintWithNewLine("Hello, world!");
 2. Extract the Namespaces.
 3. Move the Namespaces into your project.
 > NOTE: If you add Namespaces to your project you may have to add a license
+
 (recommended) **Second option**:
 Write in the terminal
 ```bash
 dotnet add package FriendlyCsharp
-or
-dotnet add package FriendlyCsharp --prerelease
 ```
 or
 ```bash

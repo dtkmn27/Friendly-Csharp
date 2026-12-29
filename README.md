@@ -6,10 +6,10 @@ SCLanguage.PrintWithNewLine("Hello, world!");
 ```
 # Get started
 **First option**:
-1. Install <a href="https://github.com/dtkmn27/SCLang/raw/main/Libraries.zip" download> Libraries.zip. </a>
-2. Extract the Libraries.zip.
-3. Move the Libraries into your project.
-
+1. Install <a href="https://github.com/dtkmn27/Friendly-Csharp/raw/main/Namespaces" download> Namespaces. </a>
+2. Extract the Namespaces.
+3. Move the Namespaces into your project.
+> NOTE: If you add Namespaces to your project you may have to add a license
 (recommended) **Second option**:
 Write in the terminal
 ```bash
@@ -25,4 +25,4 @@ dotnet add package FriendlyCsharp --prerelease
 1. **SC.Basics**
 2. **SC.Generics**
 3. **SC.Maths**
-### <a href="https://github.com/dtkmn27/SCLang/blob/main/LICENSE"> MIT License </a>
+### <a href="https://github.com/dtkmn27/Friendly-Csharp/blob/main/LICENSE"> MIT License </a>

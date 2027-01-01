@@ -5,6 +5,7 @@ public class Symbols{
     public static string Lower(string text){
     if(string.IsNullOrWhiteSpace(text)){
        SCLanguage.ShowTypeError();
+       SCLanguage.ExecuteCode(0);
        return "";
     }
     return text.ToLower();
@@ -12,6 +13,7 @@ public class Symbols{
 public static string Upper(string text){
     if(string.IsNullOrWhiteSpace(text)){
        SCLanguage.ShowTypeError();
+       SCLanguage.ExecuteCode(0);
        return "";
     }
     return text.ToUpper();
@@ -22,6 +24,7 @@ public static string Upper(string text){
     }
     public static implicit operator Symbols(string value) => new(value);
     public static implicit operator string(Symbols value) => value.Value;
+    public static Symbols operator +(Symbols value, Symbols secondValue) => new(value.Value + secondValue.Value);
 }
 
 public readonly struct Number{
@@ -265,6 +268,28 @@ public static void Print<T>(SCList<T> text){
         Console.Write(t + " ");
     }
 }
+public static void Print<T>(IEnumerable<T> enumerable){
+    if(enumerable is null){
+        ShowNullError();
+        ExecuteCode(0);
+        return;
+    }
+    foreach(var t in enumerable){
+        Console.Write(t + " ");
+    }
+}
+public static void Print<T>(IEnumerable<T> enumerable, bool WithoutSpaces){
+    if(enumerable is null){
+        ShowNullError();
+        ExecuteCode(0);
+        return;
+    }
+    if(WithoutSpaces == true){
+        foreach(var t in enumerable){
+        Console.Write(t);
+    }
+    }
+}
 public static void Print<T>(MemoryPart<T> text){
     foreach(var t in text.Va){
         Console.Write(t);
@@ -273,6 +298,16 @@ public static void Print<T>(MemoryPart<T> text){
 public static void PrintWithNewLine<T>(MemoryPart<T> text){
     foreach(var t in text.Va){
         Console.WriteLine(t);
+    }
+}
+public static void PrintWithNewLine<T>(IEnumerable<T> enumerable){
+    if(enumerable is null){
+        ShowNullError();
+        ExecuteCode(0);
+        return;
+    }
+    foreach(var t in enumerable){
+        Console.Write(t + " ");
     }
 }
 public static void Print<T>(List<T> text){

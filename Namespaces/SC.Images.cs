@@ -4,6 +4,11 @@ using SixLabors.ImageSharp.Formats.Jpeg;
 using SixLabors.ImageSharp.Formats.Webp;
 using SixLabors.ImageSharp.Processing;
 namespace SC.Images{
+    public enum SCFormats{
+        PNG,
+        JPEG,
+        WEBP
+    }
     public static class SCImages{
         public static void Convert(string file, string destinationPath, string destinationType){
             using Image image = Image.Load(file);
@@ -29,6 +34,37 @@ namespace SC.Images{
                 image.Save(destinationPath, new PngEncoder());
             }
             else if(destinationType.Equals("WEBP", StringComparison.OrdinalIgnoreCase)){
+                image.Save(destinationPath, new WebpEncoder());
+            }
+            else{
+                throw new NotSupportedException("Unsupported format.");
+            }
+            File.Move(destinationPath, newName);
+        }
+        public static void Convert(string file, string destinationPath, SCFormats destinationType){
+            using Image image = Image.Load(file);
+            if(destinationType.Equals(SCFormats.JPEG)){
+                image.Save(destinationPath, new JpegEncoder());
+            }
+            else if(destinationType.Equals(SCFormats.PNG)){
+                image.Save(destinationPath, new PngEncoder());
+            }
+            else if(destinationType.Equals(SCFormats.WEBP)){
+                image.Save(destinationPath, new WebpEncoder());
+            }
+            else{
+                throw new NotSupportedException("Unsupported format.");
+            }
+        }
+        public static void Convert(string file, string destinationPath, SCFormats destinationType, string newName){
+            using Image image = Image.Load(file);
+            if(destinationType.Equals(SCFormats.JPEG)){
+                image.Save(destinationPath, new JpegEncoder());
+            }
+            else if(destinationType.Equals(SCFormats.PNG)){
+                image.Save(destinationPath, new PngEncoder());
+            }
+            else if(destinationType.Equals(SCFormats.WEBP)){
                 image.Save(destinationPath, new WebpEncoder());
             }
             else{
